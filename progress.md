@@ -1,7 +1,7 @@
 # Progress — Fingerprint-Spoof-Tester
 
 ## Current Stage
-Stage 3 — Advanced Fingerprinting Engine (Complete)
+Stage 4 — Privacy Analysis and Advanced Diagnostics (Complete)
 
 ## Completed Work
 - Initialized React 19 + TypeScript + Vite + Tailwind CSS v4 project.
@@ -18,16 +18,19 @@ Stage 3 — Advanced Fingerprinting Engine (Complete)
 - **Stage 3**: Implemented `src/utils/hash.ts` (`canonicalSerialize`, `sha256Hex`), `src/fingerprinting/canvas.ts`, `src/fingerprinting/webgl.ts`, `src/fingerprinting/audio.ts`, and `src/fingerprinting/combined.ts`.
 - **Stage 3**: Added duplicate-execution prevention in `src/hooks/useDiagnostics.ts` and unit tests in `src/tests/fingerprinting.test.ts`.
 
+- **Stage 4**: Implemented `src/types/privacy.ts`, `src/fingerprinting/privacyAnalysis.ts`, `src/fingerprinting/comparison.ts`, and `src/utils/snapshotIO.ts` (schema v1.0.0 JSON export, safe validated import, and `localStorage` snapshot persistence).
+- **Stage 4**: Built `PrivacyAnalysisPage.tsx`, `ComparisonPage.tsx`, `ExportPage.tsx`, `EducationPanel.tsx`, and added per-value copy controls in `DiagnosticSectionPage.tsx`.
+- **Stage 4**: Added unit tests in `src/tests/privacyAndIO.test.ts` (19/19 total tests passing).
+
 ## Pending Tasks
-- Stage 4: Implement Privacy Analysis and Fingerprint Comparison.
-- Stage 5: Implement local Export Results (JSON/Markdown).
+- Stage 5: Final polish, full E2E suite, accessibility/performance verification, and release readiness.
 
 ## Known Bugs
 - None reported.
 
 ## Test Results
-- `npm test` (Vitest): 14/14 tests passed (`App.test.tsx`, `detection.test.ts`, `fingerprinting.test.ts`).
+- `npm test` (Vitest): 19/19 tests passed (`App.test.tsx`, `detection.test.ts`, `fingerprinting.test.ts`, `privacyAndIO.test.ts`).
 - `npm run build` (`tsc -b && vite build`): Passed with 0 errors.
 
 ## Exact Next Actions
-1. Begin Stage 4 by implementing Privacy Analysis (`src/fingerprinting/privacyAnalysis.ts`) and Fingerprint Comparison (`src/fingerprinting/comparison.ts`).
+1. Begin Stage 5 (final polish, comprehensive Playwright E2E tests, and documentation review).

@@ -9,12 +9,12 @@
 ## Folder Structure
 - `src/components/ui/` — Reusable primitives (`Card`, `StatusBadge`, `Button`, `LoadingState`, `ErrorState`, `ThemeToggle`).
 - `src/components/layout/` — Responsive shell (`Sidebar`, `Header`, `DashboardLayout`).
-- `src/pages/` — Page views (`HomePage`, `DiagnosticSectionPage`).
+- `src/pages/` — Page views (`HomePage`, `DiagnosticSectionPage`, `PrivacyAnalysisPage`, `ComparisonPage`, `ExportPage`).
 - `src/hooks/` — State hooks (`useTheme`, `useDiagnostics`).
 - `src/detection/` — Modular browser/hardware detection (`browserInfo.ts`, `cpuDevice.ts`, `gpu.ts`, `webgpu.ts`, `capabilities.ts`).
-- `src/fingerprinting/` — Section registry (`registry.ts`) and fingerprinting modules (`canvas.ts`, `webgl.ts`, `audio.ts`, `combined.ts`).
-- `src/types/` — Shared TypeScript interfaces (`diagnostics.ts`, `theme.ts`).
-- `src/utils/` — Helpers (`storage.ts`, `hash.ts` with canonical JSON & Web Crypto SHA-256).
+- `src/fingerprinting/` — Section registry (`registry.ts`), fingerprinting modules (`canvas.ts`, `webgl.ts`, `audio.ts`, `combined.ts`), privacy analysis (`privacyAnalysis.ts`), and snapshot comparison (`comparison.ts`).
+- `src/types/` — Shared TypeScript interfaces (`diagnostics.ts`, `theme.ts`, `privacy.ts`).
+- `src/utils/` — Helpers (`storage.ts`, `hash.ts` with canonical JSON & Web Crypto SHA-256, `snapshotIO.ts` for schema v1.0.0 export/import/persistence).
 - `src/tests/` — Vitest unit/component tests.
 - `e2e/` — Playwright end-to-end tests.
 

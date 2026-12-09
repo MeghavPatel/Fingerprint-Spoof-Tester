@@ -1,4 +1,5 @@
-import { Play } from 'lucide-react';
+import { useState } from 'react';
+import { Check, Copy, Play } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ErrorState } from '@/components/ui/ErrorState';
@@ -13,6 +14,19 @@ interface DiagnosticSectionPageProps {
 }
 
 export function DiagnosticSectionPage({ meta, state, onRun }: DiagnosticSectionPageProps) {
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const handleCopyValue = async (id: string, value: string | number | boolean | null) => {
+    const text = value === null ? 'Unavailable' : String(value);
+    try {
+      await navigator.clipboard?.writeText(text);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1500);
+    } catch {
+      // Ignore clipboard failure
+    }
+  };
+
   return (
     <div className="space-y-6">
       <Card
@@ -72,9 +86,24 @@ export function DiagnosticSectionPage({ meta, state, onRun }: DiagnosticSectionP
                       </p>
                     )}
                   </div>
-                  <code className="max-w-md break-all rounded bg-slate-100 px-2.5 py-1 text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">
-                    {metric.value === null ? 'Unavailable' : String(metric.value)}
-                  </code>
+
+                  <div className="flex items-start gap-1.5">
+                    <code className="max-w-md break-all rounded bg-slate-100 px-2.5 py-1 text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">
+                      {metric.value === null ? 'Unavailable' : String(metric.value)}
+                    </code>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyValue(metric.id, metric.value)}
+                      aria-label={`Copy ${metric.label}`}
+                      className="rounded border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    >
+                      {copiedId === metric.id ? (
+                        <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 {metric.rawDetails && (
@@ -94,8 +123,7 @@ export function DiagnosticSectionPage({ meta, state, onRun }: DiagnosticSectionP
 
         {state.status === 'completed' && state.metrics.length === 0 && (
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Module scaffolded in Stage 1. Detailed {meta.title} probes will be implemented in Stage{' '}
-            {meta.stage}.
+            No metrics were returned for {meta.title}.
           </p>
         )}
       </Card>
