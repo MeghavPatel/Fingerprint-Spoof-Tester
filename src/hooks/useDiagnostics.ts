@@ -1,7 +1,11 @@
 import { useCallback, useState } from 'react';
 import { getBasicBrowserMetrics } from '@/detection/browserInfo';
+import { detectBrowserAndCapabilities } from '@/detection/capabilities';
+import { detectCpuAndDevice } from '@/detection/cpuDevice';
+import { detectGpuAndWebGL } from '@/detection/gpu';
+import { detectWebGPU } from '@/detection/webgpu';
 import { DIAGNOSTIC_SECTIONS } from '@/fingerprinting/registry';
-import type { SectionId, SectionRunState } from '@/types/diagnostics';
+import type { DiagnosticMetric, SectionId, SectionRunState } from '@/types/diagnostics';
 
 type DiagnosticsMap = Record<SectionId, SectionRunState>;
 
@@ -17,6 +21,24 @@ function createInitialState(): DiagnosticsMap {
   return initial;
 }
 
+async function executeSection(id: SectionId): Promise<DiagnosticMetric[]> {
+  switch (id) {
+    case 'overview':
+      return getBasicBrowserMetrics();
+    case 'cpu-hardware':
+      return detectCpuAndDevice();
+    case 'gpu':
+    case 'webgl':
+      return detectGpuAndWebGL();
+    case 'webgpu':
+      return detectWebGPU();
+    case 'browser-info':
+      return detectBrowserAndCapabilities();
+    default:
+      return [];
+  }
+}
+
 export function useDiagnostics() {
   const [sections, setSections] = useState<DiagnosticsMap>(createInitialState);
   const [isRunningAll, setIsRunningAll] = useState(false);
@@ -28,7 +50,7 @@ export function useDiagnostics() {
     }));
 
     try {
-      const metrics = id === 'overview' || id === 'browser-info' ? getBasicBrowserMetrics() : [];
+      const metrics = await executeSection(id);
       const now = new Date().toISOString();
 
       setSections((prev) => ({

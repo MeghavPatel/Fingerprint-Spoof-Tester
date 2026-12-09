@@ -11,7 +11,7 @@
 - `src/components/layout/` — Responsive shell (`Sidebar`, `Header`, `DashboardLayout`).
 - `src/pages/` — Page views (`HomePage`, `DiagnosticSectionPage`).
 - `src/hooks/` — State hooks (`useTheme`, `useDiagnostics`).
-- `src/detection/` — Browser/hardware environment detection (`browserInfo.ts`).
+- `src/detection/` — Modular browser/hardware detection (`browserInfo.ts`, `cpuDevice.ts`, `gpu.ts`, `webgpu.ts`, `capabilities.ts`).
 - `src/fingerprinting/` — Section registry (`registry.ts`) and future fingerprinting modules.
 - `src/types/` — Shared TypeScript interfaces (`diagnostics.ts`, `theme.ts`).
 - `src/utils/` — Helpers (`storage.ts`).

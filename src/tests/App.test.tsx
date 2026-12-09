@@ -25,12 +25,12 @@ describe('Fingerprint-Spoof-Tester Stage 1 Foundation', () => {
     expect(window.localStorage.getItem('fst_theme')).toBe('dark');
   });
 
-  it('navigates to a diagnostic section and runs its check', () => {
+  it('navigates to a diagnostic section and runs its check', async () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Browser Info' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Browser Information' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /run check/i }));
-    expect(screen.getByText('User-Agent')).toBeInTheDocument();
+    expect(await screen.findByText(/Browser & Engine/i)).toBeInTheDocument();
   });
 });

@@ -49,26 +49,44 @@ export function DiagnosticSectionPage({ meta, state, onRun }: DiagnosticSectionP
         {state.status === 'completed' && state.metrics.length > 0 && (
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {state.metrics.map((metric) => (
-              <div
-                key={metric.id}
-                className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-medium text-slate-900 dark:text-slate-100">
-                      {metric.label}
-                    </span>
-                    <StatusBadge variant={metric.classification} />
+              <div key={metric.id} className="space-y-2 py-3.5 first:pt-0 last:pb-0">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                        {metric.label}
+                      </span>
+                      <StatusBadge variant={metric.classification} />
+                      {metric.availability && metric.availability !== 'detected' && (
+                        <StatusBadge variant={metric.availability} />
+                      )}
+                    </div>
+                    {(metric.explanation || metric.note) && (
+                      <p className="text-xs text-slate-600 dark:text-slate-400">
+                        {metric.explanation ?? metric.note}
+                      </p>
+                    )}
+                    {metric.compatibility && (
+                      <p className="text-xs text-slate-500 dark:text-slate-500">
+                        Compatibility: {metric.compatibility}
+                      </p>
+                    )}
                   </div>
-                  {metric.note && (
-                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                      {metric.note}
-                    </p>
-                  )}
+                  <code className="max-w-md break-all rounded bg-slate-100 px-2.5 py-1 text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">
+                    {metric.value === null ? 'Unavailable' : String(metric.value)}
+                  </code>
                 </div>
-                <code className="rounded bg-slate-100 px-2 py-1 text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200">
-                  {metric.value === null ? 'Unavailable' : String(metric.value)}
-                </code>
+
+                {metric.rawDetails && (
+                  <details className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs dark:border-slate-800 dark:bg-slate-950/60">
+                    <summary className="cursor-pointer font-medium text-slate-700 dark:text-slate-300">
+                      Technical Details
+                    </summary>
+                    <pre className="mt-2 overflow-x-auto text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+                      {JSON.stringify(metric.rawDetails, null, 2)}
+                    </pre>
+                  </details>
+                )}
               </div>
             ))}
           </div>

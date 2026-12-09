@@ -15,6 +15,8 @@ export type DiagnosticStatus =
   | 'idle'
   | 'running'
   | 'completed'
+  | 'detected'
+  | 'blocked'
   | 'unavailable'
   | 'unsupported'
   | 'error';
@@ -25,12 +27,19 @@ export type DataClassification =
   | 'unavailable'
   | 'unsupported';
 
+export type ApiAvailability = 'detected' | 'unavailable' | 'unsupported' | 'blocked';
+
 export interface DiagnosticMetric {
   id: string;
   label: string;
   value: string | number | boolean | null;
   classification: DataClassification;
+  availability?: ApiAvailability;
   note?: string;
+  explanation?: string;
+  compatibility?: string;
+  permission?: string;
+  rawDetails?: Record<string, unknown>;
 }
 
 export interface DiagnosticSectionMeta {
