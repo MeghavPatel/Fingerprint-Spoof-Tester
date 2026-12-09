@@ -1,7 +1,7 @@
 # Progress — Fingerprint-Spoof-Tester
 
 ## Current Stage
-Stage 2 — Hardware and Browser Detection (Complete)
+Stage 3 — Advanced Fingerprinting Engine (Complete)
 
 ## Completed Work
 - Initialized React 19 + TypeScript + Vite + Tailwind CSS v4 project.
@@ -15,8 +15,10 @@ Stage 2 — Hardware and Browser Detection (Complete)
 - **Stage 2**: Extended `DiagnosticMetric` and `StatusBadge` with `detected`, `blocked`, `unavailable`, `unsupported` states and expandable `rawDetails` in `DiagnosticSectionPage.tsx`.
 - **Stage 2**: Added unit tests in `src/tests/detection.test.ts` covering normal, unsupported, unavailable, and blocked APIs.
 
+- **Stage 3**: Implemented `src/utils/hash.ts` (`canonicalSerialize`, `sha256Hex`), `src/fingerprinting/canvas.ts`, `src/fingerprinting/webgl.ts`, `src/fingerprinting/audio.ts`, and `src/fingerprinting/combined.ts`.
+- **Stage 3**: Added duplicate-execution prevention in `src/hooks/useDiagnostics.ts` and unit tests in `src/tests/fingerprinting.test.ts`.
+
 ## Pending Tasks
-- Stage 3: Implement WebGL, WebGPU, Canvas, and AudioContext fingerprinting modules.
 - Stage 4: Implement Privacy Analysis and Fingerprint Comparison.
 - Stage 5: Implement local Export Results (JSON/Markdown).
 
@@ -24,8 +26,8 @@ Stage 2 — Hardware and Browser Detection (Complete)
 - None reported.
 
 ## Test Results
-- `npm test` (Vitest): 9/9 tests passed (`src/tests/App.test.tsx`, `src/tests/detection.test.ts`).
+- `npm test` (Vitest): 14/14 tests passed (`App.test.tsx`, `detection.test.ts`, `fingerprinting.test.ts`).
 - `npm run build` (`tsc -b && vite build`): Passed with 0 errors.
 
 ## Exact Next Actions
-1. Begin Stage 3 by implementing Canvas (`src/fingerprinting/canvas.ts`) and AudioContext (`src/fingerprinting/audio.ts`) fingerprinting modules.
+1. Begin Stage 4 by implementing Privacy Analysis (`src/fingerprinting/privacyAnalysis.ts`) and Fingerprint Comparison (`src/fingerprinting/comparison.ts`).

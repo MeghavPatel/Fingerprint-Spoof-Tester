@@ -12,9 +12,9 @@
 - `src/pages/` — Page views (`HomePage`, `DiagnosticSectionPage`).
 - `src/hooks/` — State hooks (`useTheme`, `useDiagnostics`).
 - `src/detection/` — Modular browser/hardware detection (`browserInfo.ts`, `cpuDevice.ts`, `gpu.ts`, `webgpu.ts`, `capabilities.ts`).
-- `src/fingerprinting/` — Section registry (`registry.ts`) and future fingerprinting modules.
+- `src/fingerprinting/` — Section registry (`registry.ts`) and fingerprinting modules (`canvas.ts`, `webgl.ts`, `audio.ts`, `combined.ts`).
 - `src/types/` — Shared TypeScript interfaces (`diagnostics.ts`, `theme.ts`).
-- `src/utils/` — Helpers (`storage.ts`).
+- `src/utils/` — Helpers (`storage.ts`, `hash.ts` with canonical JSON & Web Crypto SHA-256).
 - `src/tests/` — Vitest unit/component tests.
 - `e2e/` — Playwright end-to-end tests.
 
