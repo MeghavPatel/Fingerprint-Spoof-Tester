@@ -1,0 +1,170 @@
+
+Continue Fingerprint-Spoof-Tester.
+
+MANDATORY:
+Read memory.md, goal.md and progress.md.
+Inspect the complete project.
+Verify that Stages 1–4 are implemented.
+Do not remove working features just to simplify the project.
+
+TASK: STAGE 5 — TESTING, OPTIMIZATION AND OPEN-SOURCE RELEASE
+
+1. CROSS-BROWSER COMPATIBILITY
+
+Test and optimize for:
+- Google Chrome.
+- Microsoft Edge.
+- Mozilla Firefox.
+- Safari.
+- Brave.
+- Other Chromium-based browsers where practical.
+
+Use feature detection and graceful fallbacks.
+
+Do not assume all browsers expose identical information.
+
+2. TESTING
+
+Use Vitest for unit tests.
+Use Playwright for browser automation where practical.
+
+Test:
+- Homepage.
+- Navigation.
+- Theme switching.
+- Individual tests.
+- Run All Tests.
+- Hardware detection.
+- GPU detection.
+- WebGL.
+- WebGPU.
+- Canvas.
+- AudioContext.
+- Fingerprint generation.
+- JSON export.
+- JSON import.
+- Fingerprint comparison.
+- Error handling.
+- Unsupported APIs.
+- Responsive layouts.
+
+Fix discovered errors rather than hiding them.
+
+3. PERFORMANCE
+
+- Optimize rendering.
+- Avoid unnecessary React re-renders.
+- Prevent memory leaks.
+- Dispose of WebGL resources.
+- Clean up audio resources.
+- Avoid unnecessary repeated fingerprint calculations.
+- Handle asynchronous operations correctly.
+- Optimize production builds.
+
+4. SECURITY AND PRIVACY AUDIT
+
+Verify:
+- No backend dependencies.
+- No external fingerprint uploads.
+- No analytics or telemetry.
+- No hidden network transmission of scan data.
+- No unnecessary third-party scripts.
+- No unsafe HTML rendering.
+- No execution of imported JSON.
+- No accidental exposure of sensitive local data.
+
+The application must remain fully usable without an account.
+
+5. ACCESSIBILITY
+
+Check:
+- Keyboard navigation.
+- Focus visibility.
+- Color contrast.
+- Screen-reader labels.
+- Semantic HTML.
+- Reduced-motion preferences.
+
+6. DOCUMENTATION
+
+Prepare a professional README.md containing:
+
+- Project introduction.
+- Screenshots section placeholder.
+- Feature list.
+- Technology stack.
+- Architecture overview.
+- Installation instructions.
+- Development instructions.
+- Build instructions.
+- Testing instructions.
+- Browser compatibility.
+- Privacy policy.
+- Known limitations.
+- Contribution instructions.
+- License.
+
+Update:
+- CONTRIBUTING.md
+- SECURITY.md
+- LICENSE
+- memory.md
+- goal.md
+- progress.md
+
+7. GITHUB RELEASE READINESS
+
+Prepare the project for a public GitHub repository.
+
+Add:
+- Proper .gitignore.
+- MIT license.
+- Clear project scripts.
+- Dependency documentation.
+- GitHub issue templates where appropriate.
+- GitHub pull request template.
+- GitHub Actions workflow for build and test checks, if practical.
+
+8. VERCEL DEPLOYMENT
+
+Prepare a static Vercel deployment configuration.
+
+Requirements:
+- Static frontend deployment.
+- No serverless functions.
+- No API routes.
+- No backend.
+- Correct SPA routing fallback.
+- Production build must work.
+
+9. FINAL VALIDATION
+
+Run:
+- npm install if required.
+- npm run lint if configured.
+- npm run test.
+- npm run build.
+- Browser tests where available.
+
+Fix errors and warnings that materially affect reliability.
+
+Do not claim tests passed without actually running them.
+
+10. FINAL HANDOFF REPORT
+
+Summarize:
+- Implemented features.
+- Project architecture.
+- Browser compatibility.
+- Known limitations.
+- Test results.
+- Production build status.
+- Deployment instructions.
+- Remaining work.
+
+IMPORTANT:
+Never perform Git commits, pushes, or GitHub repository modifications. The repository owner handles these manually.
+
+Update all three memory files before finishing.
+
+The project is complete only when the application builds successfully, tests have been executed, and remaining limitations are documented.

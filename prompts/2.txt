@@ -1,0 +1,111 @@
+
+Continue development of Fingerprint-Spoof-Tester.
+
+MANDATORY FIRST ACTION:
+Read memory.md, goal.md and progress.md.
+Inspect the current codebase and verify Stage 1 functionality.
+
+Do not rebuild or overwrite working components unnecessarily.
+
+TASK: STAGE 2 — HARDWARE AND BROWSER DETECTION
+
+Implement a modular browser and hardware information detection engine.
+
+CPU AND DEVICE:
+- navigator.hardwareConcurrency
+- navigator.deviceMemory, where available
+- navigator.platform
+- navigator.userAgent
+- User-Agent Client Hints where available
+- Browser-reported architecture and platform information
+- Touch capability
+- Device pixel ratio
+- Screen resolution
+- Available screen dimensions
+- Color depth
+- Language preferences
+- Timezone
+- Online status
+
+IMPORTANT:
+Do not claim to know the exact physical CPU model unless the browser exposes reliable evidence.
+Explain browser API limitations.
+
+GPU:
+- Detect WebGL availability.
+- Detect WebGL 1.
+- Detect WebGL 2.
+- Extract available vendor and renderer information.
+- Detect masked or unavailable renderer information.
+- Maximum texture size.
+- Maximum viewport dimensions.
+- Maximum render buffer size.
+- Maximum texture units.
+- Maximum vertex attributes.
+- Supported WebGL extensions.
+- Shader precision capabilities.
+- Relevant GPU limits.
+
+WEBGPU:
+- Detect navigator.gpu availability.
+- Detect adapter availability.
+- Retrieve available adapter information where browser permissions permit.
+- Record supported features and limits where accessible.
+- Handle unavailable adapters gracefully.
+- Never claim that a GPU is unavailable merely because WebGPU is disabled.
+
+BROWSER DETECTION:
+- Browser name and version where reasonably identifiable.
+- Operating system family.
+- Browser engine where reasonably identifiable.
+- User-agent information.
+- Feature support.
+- Relevant browser API availability.
+
+OTHER CAPABILITIES:
+- WebRTC support.
+- Storage API availability.
+- IndexedDB.
+- LocalStorage.
+- SessionStorage.
+- Cookie availability.
+- Web Workers.
+- Service Workers.
+- WebAssembly.
+- Web Crypto.
+- Web Audio API.
+- Canvas API.
+- CSS feature support.
+
+IMPLEMENTATION REQUIREMENTS:
+
+1. Create individual detection modules.
+2. Use TypeScript interfaces for results.
+3. Use feature detection rather than relying exclusively on browser names.
+4. Avoid throwing errors when APIs are unavailable.
+5. Report permission requirements.
+6. Display unsupported, blocked, unavailable and detected statuses separately.
+7. Prevent resource leaks when creating WebGL contexts.
+8. Add individual test execution.
+9. Add a Run All Tests integration.
+10. Do not collect or transmit information externally.
+
+UI:
+Display results using clean diagnostic cards and expandable technical details.
+
+Add:
+- Detection status.
+- Raw detected value.
+- Explanation.
+- Browser compatibility information.
+- Confidence or reliability classification.
+- API availability.
+
+TESTING:
+Test missing APIs, unsupported browsers, restricted APIs and normal environments.
+
+Update memory.md, goal.md and progress.md.
+
+Do not perform Git commits or pushes.
+
+Run tests, fix errors and verify Stage 2 functionality before finishing.

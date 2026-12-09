@@ -1,0 +1,135 @@
+
+Continue Fingerprint-Spoof-Tester.
+
+MANDATORY:
+Read memory.md, goal.md and progress.md.
+Inspect existing implementations.
+Reuse the existing architecture and TypeScript interfaces.
+
+TASK: STAGE 3 — ADVANCED FINGERPRINTING ENGINE
+
+Implement detailed, modular browser fingerprinting tests.
+
+1. CANVAS FINGERPRINTING
+
+Implement Canvas 2D tests:
+- Canvas rendering.
+- Text rendering.
+- Shape rendering.
+- Gradient rendering.
+- Color rendering.
+- ImageData extraction.
+- Deterministic test patterns.
+- SHA-256 hashing of locally generated rendering output.
+
+Show:
+- Test status.
+- Canvas support.
+- Rendering output preview.
+- Hash.
+- Technical explanation.
+- Limitations.
+
+2. WEBGL FINGERPRINTING
+
+Implement WebGL fingerprint diagnostics:
+- WebGL 1 and WebGL 2 rendering tests.
+- Shader compilation capability.
+- Deterministic rendering tests.
+- WebGL renderer and vendor information.
+- GPU capability information.
+- Rendering output comparison.
+- SHA-256 hash of generated test output.
+
+Do not mistake WebGL capability information for a unique hardware identifier.
+
+3. AUDIOCONTEXT FINGERPRINTING
+
+Implement AudioContext and OfflineAudioContext tests.
+
+Detect:
+- AudioContext availability.
+- OfflineAudioContext availability.
+- Sample rate.
+- Maximum channel count.
+- Supported audio features.
+- Audio rendering behavior.
+- Deterministic audio processing tests.
+- Hash of generated audio output.
+
+Audio tests must not play audible sound without explicit user action.
+
+4. BROWSER FINGERPRINTING
+
+Combine available characteristics:
+- User agent.
+- Platform.
+- Screen properties.
+- Hardware concurrency.
+- Device memory.
+- Timezone.
+- Language.
+- WebGL capabilities.
+- Canvas rendering.
+- Audio rendering.
+- Touch support.
+- Relevant browser capabilities.
+
+5. FINGERPRINT HASHING
+
+Use the browser's Web Crypto API and SHA-256.
+
+Implement:
+- Individual hashes.
+- Combined fingerprint hash.
+- Canonical JSON serialization.
+- Consistent field ordering.
+- Explicit handling of unavailable values.
+
+Clearly explain that a hash is not proof of a unique device identity.
+
+6. INDIVIDUAL AND COMBINED TEST EXECUTION
+
+Users must be able to:
+- Run all tests.
+- Run individual tests.
+- Rerun individual tests.
+- View previous results within the current page session.
+- Inspect raw results.
+- View technical explanations.
+
+7. RESULT CLASSIFICATION
+
+Every result must distinguish:
+- Supported.
+- Unsupported.
+- Blocked.
+- Unavailable.
+- Permission required.
+- Error.
+- Completed.
+
+8. PERFORMANCE
+
+- Avoid blocking the main thread unnecessarily.
+- Prevent duplicate test execution.
+- Clean up temporary resources.
+- Handle asynchronous APIs correctly.
+- Add cancellation where practical.
+
+PRIVACY:
+All calculations must remain inside the browser.
+Never transmit fingerprint data.
+Do not introduce analytics, telemetry or third-party fingerprinting services.
+
+TESTING:
+Write unit tests for individual fingerprinting modules.
+Test unsupported API scenarios.
+Test hashing and serialization.
+Test repeatability and consistency.
+
+Update memory.md, goal.md and progress.md.
+
+Do not perform Git operations.
+
+Run tests and fix all discovered errors before declaring Stage 3 complete.

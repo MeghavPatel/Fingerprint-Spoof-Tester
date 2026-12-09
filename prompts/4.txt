@@ -1,0 +1,138 @@
+
+Continue Fingerprint-Spoof-Tester.
+
+FIRST:
+Read memory.md, goal.md and progress.md.
+Inspect existing modules.
+Reuse existing fingerprinting results and interfaces.
+
+TASK: STAGE 4 — PRIVACY ANALYSIS AND ADVANCED DIAGNOSTICS
+
+1. PRIVACY ANALYSIS
+
+Create a dedicated Privacy Analysis page.
+
+Explain:
+- What information websites can observe.
+- What browser fingerprinting means.
+- Which fingerprinting techniques are supported.
+- Which APIs expose information.
+- Which browser protections are detectable.
+- Which information is restricted or unavailable.
+- How browser privacy settings affect detection.
+
+2. PRIVACY PROTECTION DETECTION
+
+Where technically possible, investigate:
+- Reduced user-agent information.
+- WebGL renderer masking.
+- Restricted Canvas access.
+- API restrictions.
+- Storage restrictions.
+- Tracking protection indicators where exposed.
+- Third-party cookie restrictions where testable.
+- Do Not Track signals.
+- Global Privacy Control signals where available.
+
+IMPORTANT:
+Do not claim that browser tracking protection is enabled simply because one API is unavailable.
+
+Distinguish:
+- Directly detected protection.
+- Possible protection.
+- Inferred restriction.
+- Not detectable.
+- Not supported.
+
+3. FINGERPRINT COMPARISON
+
+Allow users to compare two local scans.
+
+Features:
+- Store scan snapshots locally.
+- Compare fingerprint hashes.
+- Compare individual properties.
+- Highlight changed properties.
+- Highlight added properties.
+- Highlight removed properties.
+- Explain possible reasons for differences.
+
+Do not automatically compare against other users or a remote database.
+
+4. JSON EXPORT
+
+Implement complete JSON export.
+
+Include:
+- Scan timestamp.
+- Browser information.
+- Hardware information.
+- GPU information.
+- WebGL results.
+- WebGPU results.
+- Canvas results.
+- AudioContext results.
+- Privacy analysis.
+- Fingerprint hashes.
+- API availability.
+- Test errors and statuses.
+
+Include a schema version.
+
+The export must be valid JSON and must not contain secrets or unnecessary personal information.
+
+5. IMPORT
+
+Allow importing previous JSON reports locally for comparison.
+
+Validate imported data.
+Handle malformed files safely.
+Do not execute imported content.
+Do not trust imported data as live browser detection results.
+
+6. DIAGNOSTIC UX
+
+Add:
+- Detailed result views.
+- Expandable technical information.
+- Explanations for each test.
+- Copy individual values.
+- Copy hashes.
+- Download JSON.
+- Clear local scan history.
+- Empty states.
+- Error handling.
+
+7. USER EDUCATION
+
+Create explanations for:
+- Browser fingerprinting.
+- Canvas fingerprinting.
+- WebGL fingerprinting.
+- Audio fingerprinting.
+- Browser privacy protection.
+- Fingerprint stability.
+- Fingerprint uniqueness.
+- Browser spoofing limitations.
+
+Avoid exaggerated privacy or security claims.
+
+8. UI REQUIREMENTS
+
+Maintain minimalist design.
+Maintain light/dark theme.
+Ensure responsive layouts.
+Ensure accessible interactions.
+
+TESTING:
+Test JSON export and import.
+Test comparison between scans.
+Test malformed imported reports.
+Test local persistence.
+Test privacy classification.
+
+Update memory.md, goal.md and progress.md.
+
+Do not perform Git commits or pushes.
+
+Run tests and fix errors before declaring Stage 4 complete.

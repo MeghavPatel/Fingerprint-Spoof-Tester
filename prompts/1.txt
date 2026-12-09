@@ -1,0 +1,130 @@
+
+You are the lead software architect and senior frontend engineer for an open-source project named "Fingerprint-Spoof-Tester".
+
+PROJECT PURPOSE:
+Build a comprehensive, privacy-focused browser fingerprinting and hardware diagnostics website. It must help users understand what information their browser exposes to websites, how browser fingerprinting works, and how privacy protections affect fingerprinting.
+
+IMPORTANT PROJECT RULES:
+- 100% client-side architecture.
+- No backend.
+- No databases.
+- No API servers.
+- No telemetry or analytics.
+- Never transmit fingerprint information to external servers.
+- All detection and fingerprint calculations must happen locally.
+- Do not implement deceptive tracking.
+- Clearly distinguish actual information, estimates, unavailable information, and unsupported APIs.
+
+TECHNOLOGY:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Lucide icons
+- Vitest
+- Playwright
+- Web APIs where appropriate
+
+TASK: STAGE 1 — FOUNDATION
+
+1. Initialize the project using a maintainable React + TypeScript + Vite architecture.
+
+2. Establish a clean, modular folder structure. Separate:
+   - Components
+   - Pages
+   - Hooks
+   - Utilities
+   - Browser detection
+   - Fingerprinting modules
+   - Types and interfaces
+   - Testing
+   - Documentation
+
+3. Create a minimalist, professional diagnostic interface.
+
+4. Implement:
+   - Responsive navigation.
+   - Light and dark themes.
+   - Theme persistence using localStorage.
+   - Dashboard layout.
+   - Reusable cards.
+   - Status indicators.
+   - Loading states.
+   - Error states.
+   - Accessible controls.
+
+5. Homepage:
+   Introduce Fingerprint-Spoof-Tester.
+   Explain browser fingerprinting in understandable language.
+   Explain the purpose of the project.
+   Explain that all tests execute locally.
+   Add a prominent "Run All Tests" entry point.
+   Add access to individual diagnostic sections.
+
+6. Design the following main sections:
+   - Overview
+   - CPU & Hardware
+   - GPU
+   - WebGL
+   - WebGPU
+   - Canvas
+   - AudioContext
+   - Browser Information
+   - Privacy Analysis
+   - Fingerprint Comparison
+   - Export Results
+
+7. Create the following root documentation files:
+
+memory.md:
+Contains project architecture, technical decisions, dependencies, conventions, important implementation discoveries and context required by another AI model.
+
+goal.md:
+Contains the project's objectives, functional requirements, non-functional requirements, and acceptance criteria for all five stages.
+
+progress.md:
+Contains current stage, completed work, pending tasks, known bugs, test results and exact next actions.
+
+Also create:
+- README.md
+- LICENSE (MIT)
+- CONTRIBUTING.md
+- SECURITY.md
+- .gitignore
+
+AI CONTINUITY PROTOCOL — MANDATORY:
+
+Before starting any work:
+- Read memory.md.
+- Read goal.md.
+- Read progress.md.
+- Inspect the existing source code.
+
+After every meaningful implementation:
+- Update progress.md.
+- Update memory.md if architecture or technical decisions changed.
+- Never mark unfinished tasks as completed.
+
+If approaching context or quota limits:
+- Stop starting new features.
+- Save all current code changes.
+- Update all three memory files.
+- Record unfinished tasks and exact next steps.
+- Record any known errors and their reproduction steps.
+- Leave a clear handoff summary for the next AI model.
+
+When a new AI model takes over:
+- It must read the three files.
+- Inspect the actual source code.
+- Verify progress rather than trusting documentation blindly.
+- Continue from the last incomplete task.
+
+IMPORTANT:
+Do not perform Git commits, pushes, or other GitHub modifications. The repository owner will handle Git operations manually.
+
+You may create files, modify files, install dependencies, execute terminal commands, run tests and fix errors.
+
+DELIVERABLE:
+A working project foundation with a polished homepage, reusable architecture, documentation and a functioning theme switcher.
+
+Run the development server and verify the application works before declaring Stage 1 complete.
