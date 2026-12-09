@@ -1,0 +1,24 @@
+# Memory — Fingerprint-Spoof-Tester
+
+## Architecture & Technical Decisions
+- **100% Client-Side**: No backend, no databases, no API servers, no telemetry or analytics. All detection and fingerprint calculations execute locally in the browser.
+- **Stack**: React 19, TypeScript 5.8, Vite 6, Tailwind CSS v4 (`@tailwindcss/vite` with `@custom-variant dark (&:where(.dark, .dark *));`), Lucide icons, Vitest + Testing Library (unit), Playwright (E2E).
+- **Path Alias**: `@/` maps to `./src/` in `tsconfig.app.json`, `vite.config.ts`, and `vitest.config.ts`.
+- **Theme Persistence**: `useTheme` hook (`src/hooks/useTheme.ts`) reads/writes `fst_theme` in `localStorage` via `src/utils/storage.ts` and toggles the `.dark` class on `document.documentElement`.
+
+## Folder Structure
+- `src/components/ui/` — Reusable primitives (`Card`, `StatusBadge`, `Button`, `LoadingState`, `ErrorState`, `ThemeToggle`).
+- `src/components/layout/` — Responsive shell (`Sidebar`, `Header`, `DashboardLayout`).
+- `src/pages/` — Page views (`HomePage`, `DiagnosticSectionPage`).
+- `src/hooks/` — State hooks (`useTheme`, `useDiagnostics`).
+- `src/detection/` — Browser/hardware environment detection (`browserInfo.ts`).
+- `src/fingerprinting/` — Section registry (`registry.ts`) and future fingerprinting modules.
+- `src/types/` — Shared TypeScript interfaces (`diagnostics.ts`, `theme.ts`).
+- `src/utils/` — Helpers (`storage.ts`).
+- `src/tests/` — Vitest unit/component tests.
+- `e2e/` — Playwright end-to-end tests.
+
+## Conventions
+- Every diagnostic metric must be classified as `actual`, `estimate`, `unavailable`, or `unsupported`.
+- Never transmit fingerprint data externally.
+- Do not perform Git commits, pushes, or GitHub modifications.
