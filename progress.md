@@ -1,7 +1,7 @@
 # Progress — Fingerprint-Spoof-Tester
 
 ## Current Stage
-Stage 4 — Privacy Analysis and Advanced Diagnostics (Complete)
+Stage 5 — Testing, Optimization and Open-Source Release (Complete)
 
 ## Completed Work
 - Initialized React 19 + TypeScript + Vite + Tailwind CSS v4 project.
@@ -22,15 +22,17 @@ Stage 4 — Privacy Analysis and Advanced Diagnostics (Complete)
 - **Stage 4**: Built `PrivacyAnalysisPage.tsx`, `ComparisonPage.tsx`, `ExportPage.tsx`, `EducationPanel.tsx`, and added per-value copy controls in `DiagnosticSectionPage.tsx`.
 - **Stage 4**: Added unit tests in `src/tests/privacyAndIO.test.ts` (19/19 total tests passing).
 
+- **Stage 5**: Added `prefers-reduced-motion` and skip-to-content accessibility support, `vercel.json` static SPA config, `.github/` CI & issue/PR templates, expanded `App.test.tsx` (21/21 Vitest tests) and `e2e/smoke.spec.ts`, and finalized `README.md`.
+
 ## Pending Tasks
-- Stage 5: Final polish, full E2E suite, accessibility/performance verification, and release readiness.
+- None for Stages 1–5 (ready for manual Git push and Vercel deployment).
 
 ## Known Bugs
 - None reported.
 
 ## Test Results
-- `npm test` (Vitest): 19/19 tests passed (`App.test.tsx`, `detection.test.ts`, `fingerprinting.test.ts`, `privacyAndIO.test.ts`).
-- `npm run build` (`tsc -b && vite build`): Passed with 0 errors.
+- `npm test` (Vitest): 21/21 tests passed (`App.test.tsx`, `detection.test.ts`, `fingerprinting.test.ts`, `privacyAndIO.test.ts`).
+- `npm run build` (`tsc -b && vite build`): Passed with 0 errors (`dist/assets/index-CNx-BQ7o.js` 300.76 kB).
 
 ## Exact Next Actions
-1. Begin Stage 5 (final polish, comprehensive Playwright E2E tests, and documentation review).
+1. Repository owner can commit/push manually and deploy to Vercel as a static Vite SPA.

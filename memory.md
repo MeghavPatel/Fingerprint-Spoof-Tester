@@ -16,7 +16,9 @@
 - `src/types/` — Shared TypeScript interfaces (`diagnostics.ts`, `theme.ts`, `privacy.ts`).
 - `src/utils/` — Helpers (`storage.ts`, `hash.ts` with canonical JSON & Web Crypto SHA-256, `snapshotIO.ts` for schema v1.0.0 export/import/persistence).
 - `src/tests/` — Vitest unit/component tests.
-- `e2e/` — Playwright end-to-end tests.
+- `e2e/` — Playwright end-to-end tests (`smoke.spec.ts`).
+- `.github/` — CI workflow (`ci.yml`), issue templates, and PR template.
+- `vercel.json` — Static SPA deployment configuration with fallback rewrite to `/index.html`.
 
 ## Conventions
 - Every diagnostic metric must be classified as `actual`, `estimate`, `unavailable`, or `unsupported`.

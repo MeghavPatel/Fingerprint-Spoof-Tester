@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '@/App';
 
-describe('Fingerprint-Spoof-Tester Stage 1 Foundation', () => {
+describe('Fingerprint-Spoof-Tester End-to-End UI Flows', () => {
   beforeEach(() => {
     window.localStorage.clear();
     document.documentElement.classList.remove('dark');
@@ -32,5 +32,35 @@ describe('Fingerprint-Spoof-Tester Stage 1 Foundation', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /run check/i }));
     expect(await screen.findByText(/Browser & Engine/i)).toBeInTheDocument();
+  });
+
+  it('navigates to Privacy Analysis, Comparison, and Export pages', () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Privacy Analysis' }));
+    expect(
+      screen.getByRole('heading', { name: 'Privacy Analysis & Protection Detection' })
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Comparison' }));
+    expect(
+      screen.getByRole('heading', { name: 'Local Fingerprint Comparison' })
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+    expect(
+      screen.getByRole('heading', { name: 'Export Diagnostic Results (JSON)' })
+    ).toBeInTheDocument();
+  });
+
+  it('saves two local snapshots and compares them in ComparisonPage', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Comparison' }));
+
+    const saveBtn = screen.getByRole('button', { name: /save current snapshot/i });
+    fireEvent.click(saveBtn);
+    fireEvent.click(saveBtn);
+
+    expect(screen.getByText(/Combined Hash Identical/i)).toBeInTheDocument();
   });
 });
